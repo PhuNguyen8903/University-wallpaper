@@ -1,0 +1,126 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\ADMIN\\Downloads\\WebTeam-master\\WebTeam-master\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{548737A7-71AF-4520-B882-5D6105A5C035}|WebTeam\\WebTeam.csproj|c:\\users\\admin\\downloads\\webteam-master\\webteam-master\\webteam\\controllers\\studentcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{548737A7-71AF-4520-B882-5D6105A5C035}|WebTeam\\WebTeam.csproj|solutionrelative:webteam\\controllers\\studentcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{548737A7-71AF-4520-B882-5D6105A5C035}|WebTeam\\WebTeam.csproj|c:\\users\\admin\\downloads\\webteam-master\\webteam-master\\webteam\\controllers\\marketingmanagercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{548737A7-71AF-4520-B882-5D6105A5C035}|WebTeam\\WebTeam.csproj|solutionrelative:webteam\\controllers\\marketingmanagercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{548737A7-71AF-4520-B882-5D6105A5C035}|WebTeam\\WebTeam.csproj|c:\\users\\admin\\downloads\\webteam-master\\webteam-master\\webteam\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{548737A7-71AF-4520-B882-5D6105A5C035}|WebTeam\\WebTeam.csproj|solutionrelative:webteam\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{548737A7-71AF-4520-B882-5D6105A5C035}|WebTeam\\WebTeam.csproj|c:\\users\\admin\\downloads\\webteam-master\\webteam-master\\webteam\\controllers\\categorycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{548737A7-71AF-4520-B882-5D6105A5C035}|WebTeam\\WebTeam.csproj|solutionrelative:webteam\\controllers\\categorycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{548737A7-71AF-4520-B882-5D6105A5C035}|WebTeam\\WebTeam.csproj|c:\\users\\admin\\downloads\\webteam-master\\webteam-master\\webteam\\controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{548737A7-71AF-4520-B882-5D6105A5C035}|WebTeam\\WebTeam.csproj|solutionrelative:webteam\\controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{548737A7-71AF-4520-B882-5D6105A5C035}|WebTeam\\WebTeam.csproj|c:\\users\\admin\\downloads\\webteam-master\\webteam-master\\webteam\\constants\\myconstants.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{548737A7-71AF-4520-B882-5D6105A5C035}|WebTeam\\WebTeam.csproj|solutionrelative:webteam\\constants\\myconstants.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "StudentController.cs",
+              "DocumentMoniker": "C:\\Users\\ADMIN\\Downloads\\WebTeam-master\\WebTeam-master\\WebTeam\\Controllers\\StudentController.cs",
+              "RelativeDocumentMoniker": "WebTeam\\Controllers\\StudentController.cs",
+              "ToolTip": "C:\\Users\\ADMIN\\Downloads\\WebTeam-master\\WebTeam-master\\WebTeam\\Controllers\\StudentController.cs",
+              "RelativeToolTip": "WebTeam\\Controllers\\StudentController.cs",
+              "ViewState": "AgIAACQAAAAAAAAAAAAYwBgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-01T06:18:07.264Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "MarketingManagerController.cs",
+              "DocumentMoniker": "C:\\Users\\ADMIN\\Downloads\\WebTeam-master\\WebTeam-master\\WebTeam\\Controllers\\MarketingManagerController.cs",
+              "RelativeDocumentMoniker": "WebTeam\\Controllers\\MarketingManagerController.cs",
+              "ToolTip": "C:\\Users\\ADMIN\\Downloads\\WebTeam-master\\WebTeam-master\\WebTeam\\Controllers\\MarketingManagerController.cs",
+              "RelativeToolTip": "WebTeam\\Controllers\\MarketingManagerController.cs",
+              "ViewState": "AgIAAFsAAAAAAAAAAAAkwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-01T06:17:54.545Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "C:\\Users\\ADMIN\\Downloads\\WebTeam-master\\WebTeam-master\\WebTeam\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "WebTeam\\Controllers\\HomeController.cs",
+              "ToolTip": "C:\\Users\\ADMIN\\Downloads\\WebTeam-master\\WebTeam-master\\WebTeam\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "WebTeam\\Controllers\\HomeController.cs",
+              "ViewState": "AgIAABABAAAAAAAAAAAgwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-01T06:17:43.922Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "CategoryController.cs",
+              "DocumentMoniker": "C:\\Users\\ADMIN\\Downloads\\WebTeam-master\\WebTeam-master\\WebTeam\\Controllers\\CategoryController.cs",
+              "RelativeDocumentMoniker": "WebTeam\\Controllers\\CategoryController.cs",
+              "ToolTip": "C:\\Users\\ADMIN\\Downloads\\WebTeam-master\\WebTeam-master\\WebTeam\\Controllers\\CategoryController.cs",
+              "RelativeToolTip": "WebTeam\\Controllers\\CategoryController.cs",
+              "ViewState": "AgIAAFAAAAAAAAAAAAAgwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-01T06:17:39.054Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "AdminController.cs",
+              "DocumentMoniker": "C:\\Users\\ADMIN\\Downloads\\WebTeam-master\\WebTeam-master\\WebTeam\\Controllers\\AdminController.cs",
+              "RelativeDocumentMoniker": "WebTeam\\Controllers\\AdminController.cs",
+              "ToolTip": "C:\\Users\\ADMIN\\Downloads\\WebTeam-master\\WebTeam-master\\WebTeam\\Controllers\\AdminController.cs",
+              "RelativeToolTip": "WebTeam\\Controllers\\AdminController.cs",
+              "ViewState": "AgIAACcAAAAAAAAAAAAYwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-01T06:16:50.268Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "MyConstants.cs",
+              "DocumentMoniker": "C:\\Users\\ADMIN\\Downloads\\WebTeam-master\\WebTeam-master\\WebTeam\\Constants\\MyConstants.cs",
+              "RelativeDocumentMoniker": "WebTeam\\Constants\\MyConstants.cs",
+              "ToolTip": "C:\\Users\\ADMIN\\Downloads\\WebTeam-master\\WebTeam-master\\WebTeam\\Constants\\MyConstants.cs",
+              "RelativeToolTip": "WebTeam\\Constants\\MyConstants.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-01T06:16:44.102Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

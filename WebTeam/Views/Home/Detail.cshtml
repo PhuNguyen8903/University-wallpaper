@@ -1,0 +1,482 @@
+﻿@model WebTeam.Data.Article
+@using WebTeam.Data;
+@using Microsoft.AspNetCore.Identity
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+
+
+@{
+    ViewData["Title"] = "Detail Page";
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="shortcut icon"
+          type="image/png"
+          href="~/asset/img/taskbar.jpg" />
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&display=swap"
+          rel="stylesheet" />
+    <!-- Fontawesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+          integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+          crossorigin="anonymous"
+          referrerpolicy="no-referrer" />
+    <!-- Boostrap 5.3.2 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+          rel="stylesheet" />
+    <!-- CSS -->
+    <link rel="stylesheet" href="~/asset/css/main.css" />
+    <link rel="stylesheet" href="~/asset/css/main1.css" />
+
+    <link rel="stylesheet" href="~/asset/css/responsive.css" />
+    <title>Magazine of University</title>
+</head>
+<body>
+    <section class="details">
+        <header>
+            <section class="header_logo container">
+                <div class="left">
+                    <a class="home_icon" asp-controller="" asp-action="Index">
+                        <i class="fa-solid fa-house"></i>
+                    </a>
+                    <div class="container_search">
+                        <div class="icon_search">
+                            <i class="search fa-solid fa-magnifying-glass"></i>
+                        </div>
+                        <form asp-controller="" asp-action="Search">
+                            <div class="input_search">
+
+                                <input type="text" name="Search"
+                                       placeholder="search">
+                                <i class="clear fa fa-times"></i>
+
+                            </div>
+                        </form>
+                    </div>
+                    <a class="search_mobile" href="search.html">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </a>
+                    <a class="category_mobile" href="category.html">
+                        <i class="fa-solid fa-icons"></i>
+                    </a>
+                </div>
+                <div class="brand_name">
+                    <a asp-controller="" asp-action="Index">Magazine of University</a>
+                </div>
+                <div class="right">
+                    <div class="dropdown">
+                        @if (SignInManager.IsSignedIn(User))
+                        {
+                            <a class="btn dropdown_icon dropdown-toggle"
+                               role="button"
+                               id="dropdownMenuLink"
+                               title="Sign in">
+                                <i class="fa-solid fa-user"></i>
+                                <span class="ms-2 fs-6 fw-bold text-uppercase text-center">@User.Identity?.Name</span>
+                            </a>
+                        }
+                        else
+                        {
+                            <a class="btn dropdown_icon dropdown-toggle"
+                               asp-area="Identity" asp-page="/Account/Login"
+                               role="button"
+                               id="dropdownMenuLink"
+                               title="Sign in">
+                                <i class="fa-solid fa-user"></i>
+                                <span class="ms-2 fs-6 fw-bold text-uppercase text-center">@User.Identity?.Name</span>
+                            </a>
+                        }
+                    </div>
+                </div>
+            </section>
+        </header>
+        <main>
+            <div class="top_page container">
+                <p>HOME</p>
+                <span></span>
+                <p>@Model.Faculty?.FacultyName</p>
+                <span></span>
+                <p>@Model.Category?.CategoryName</p>
+                <span></span>
+                <p title="                        @Html.DisplayFor(model  => model.Title)">
+                    @Html.DisplayFor(model  => model.Title)
+                </p>
+            </div>
+            <section class="article container">
+                <div class="left_article">
+                    <h3 class="title_article">
+                        @Html.DisplayFor(model  => model.Title)
+                    </h3>
+                    <div class="content_article">
+                        @if (ViewBag.DocxContent != null)
+                        {
+                            @Html.Raw(ViewBag.DocxContent)
+                        }
+                    </div>
+
+                    <!-- Đặt các phần tử HTML khác ở đây -->
+
+                </div>
+                <div class="right_article">
+                    <!-- <img class="img_article" src="../asset/img/des1.jpg" alt=""> -->
+                    <div class="author_time_article">
+                        <div class="author">
+                            <img src="~/asset/img/author_ava.jpg" alt="author" />
+                            <p>@Model.Author.Name</p>
+                        </div>
+                        <p class="time">@Model.ArticleDate</p>
+                    </div>
+                    <div class="like_comment_number">
+                        @if (SignInManager.IsSignedIn(User))
+                        {
+                            <div class="like_number">
+                                <div class="like_article">
+                                    <form class="like-form" data-listing-id="@Model.ArticleId">
+                                        <button type="button" class="like-button border-0 bg-white">
+                                            <i class="fa-solid fa-heart like"></i>
+                                        </button>
+                                        <span class="like-count">@Model.NoOfLike</span>
+                                    </form>
+                                </div>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="like_number">
+                                <div class="like_article">
+                                        <button type="button" class="like-button border-0 bg-white">
+                                            <i class="fa-solid fa-heart like"></i>
+                                        </button>
+                                        <span class="like-count">@Model.NoOfLike</span>
+                                </div>
+                            </div>
+                        }
+                        <div class="comment_article">
+                            <i title="Comment" class="fa-solid fa-comment-dots comment"></i>
+                            <span></span>
+                        </div>
+                        @if (SignInManager.IsSignedIn(User))
+                        {
+                            var user = await UserManager.GetUserAsync(User);
+                            var roles = await UserManager.GetRolesAsync(user);
+                            @if (roles.Contains("Marketing_manager"))
+                            {
+                                <a asp-action="DownloadZip" asp-route-id="@Model.ArticleId" class="btn_download">
+                                    <i title="Download" class="fa-solid fa-cloud-arrow-down"></i>
+                                </a>
+                            }
+                        }
+                    </div>
+                    <div class="show_all_comments" id="comment_section">
+                        <h3>Comments</h3>
+                        @foreach (var comment in Model.Comments.OrderByDescending(c => c.CommentDate))
+                        {
+                            <div class="user_comment comment">
+                                <div class="user_info">
+                                    <img src="~/asset/img/user_ava.jpg" alt="user">
+                                    <p>@comment.User</p>
+                                </div>
+                                <div class="content_comment">
+                                    <span>
+                                        <p>
+                                            <strong>@comment.User</strong><br>
+                                            @comment.CommentContent
+                                        </p>
+                                    </span>
+                                </div>
+                            </div>
+                        }
+
+                        <button id="show_more_btn" type="button">Show more</button>
+                    </div>
+                    <div class="write_comment_area">
+                        <h3>Leave a comment</h3>
+                        <form method="post" asp-action="AddComment" class="contactForm">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                        <textarea name="CommentContent" class="form-control" id="message" cols="30" rows="4" placeholder="How do you feel about article?"></textarea>
+                                        <input type="hidden" name="UserID" class="form-control" value="@UserManager.GetUserId(User)" />
+                                        <input type="hidden" name="ArticleID" class="form-control" value="@Model.ArticleId" />
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                        <!-- <input type="submit" value="Send Message" class="btn btn-primary"> -->
+                                        <button type="submit">Submit</button>
+                                        <div class="submitting"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+            @*             <section class="similar_topic">
+            <h3>
+            Similar Topic
+            <div class="line-5"></div>
+            </h3>
+            <div class="similar_article_list">
+            <a href="#">
+            <div class="similar_item">
+            <center>
+            <img src="../asset/img/2.jpg" alt="" />
+            </center>
+            <h3 class="title_article"
+            title="Lorem ipsum dolor sit, amet consectetur adipisicing elit. Consectetur, saepe!">
+            Lorem ipsum dolor sit, amet consectetur adipisicing elit.
+            Consectetur, saepe!
+            </h3>
+            <div class="content_items">
+            <p>
+            Lorem ipsum dolor sit, amet consectetur adipisicing elit.
+            Consectetur, saepe! Lorem ipsum dolor sit, amet consectetur
+            adipisicing elit. Consectetur, saepe! Lorem ipsum dolor sit,
+            amet consectetur adipisicing elit. Consectetur, saepe!
+            </p>
+            <span class="time_author">
+            <p>Lorem ipsum dolor sit</p>
+            |
+            <p>08 - 03 - 2024</p>
+            </span>
+            </div>
+            <button type="button">Read</button>
+            </div>
+            </a>
+            <a href="#">
+            <div class="similar_item">
+            <center>
+            <img src="../asset/img/Bus1.jpg" alt="" />
+            </center>
+            <h3 class="title_article"
+            title="Lorem ipsum dolor sit, amet consectetur adipisicing elit. Consectetur, saepe!">
+            Lorem ipsum dolor sit, amet consectetur adipisicing elit.
+            Consectetur, saepe!
+            </h3>
+            <div class="content_items">
+            <p>
+            Lorem ipsum dolor sit, amet consectetur adipisicing elit.
+            Consectetur, saepe! Lorem ipsum dolor sit, amet consectetur
+            adipisicing elit. Consectetur, saepe! Lorem ipsum dolor sit,
+            amet consectetur adipisicing elit. Consectetur, saepe!
+            </p>
+            <span class="time_author">
+            <p>Lorem ipsum dolor sit</p>
+            |
+            <p>08 - 03 - 2024</p>
+            </span>
+            </div>
+            <button type="button">Read</button>
+            </div>
+            </a>
+            <a href="#">
+            <div class="similar_item">
+            <center>
+            <img src="../asset/img/des.jpg" alt="" />
+            </center>
+            <h3 class="title_article"
+            title="Lorem ipsum dolor sit, amet consectetur adipisicing elit. Consectetur, saepe!">
+            Lorem ipsum dolor sit, amet consectetur adipisicing elit.
+            Consectetur, saepe!
+            </h3>
+            <div class="content_items">
+            <p>
+            Lorem ipsum dolor sit, amet consectetur adipisicing elit.
+            Consectetur, saepe! Lorem ipsum dolor sit, amet consectetur
+            adipisicing elit. Consectetur, saepe! Lorem ipsum dolor sit,
+            amet consectetur adipisicing elit. Consectetur, saepe!
+            </p>
+            <span class="time_author">
+            <p>Lorem ipsum dolor sit</p>
+            |
+            <p>08 - 03 - 2024</p>
+            </span>
+            </div>
+            <button type="button">Read</button>
+            </div>
+            </a>
+            <a href="#">
+            <div class="similar_item">
+            <center>
+            <img src="../asset/img/IT1.jpg" alt="" />
+            </center>
+            <h3 class="title_article"
+            title="Lorem ipsum dolor sit, amet consectetur adipisicing elit. Consectetur, saepe!">
+            Lorem ipsum dolor sit, amet consectetur adipisicing elit.
+            Consectetur, saepe!
+            </h3>
+            <div class="content_items">
+            <p>
+            Lorem ipsum dolor sit, amet consectetur adipisicing elit.
+            Consectetur, saepe! Lorem ipsum dolor sit, amet consectetur
+            adipisicing elit. Consectetur, saepe! Lorem ipsum dolor sit,
+            amet consectetur adipisicing elit. Consectetur, saepe!
+            </p>
+            <span class="time_author">
+            <p>Lorem ipsum dolor sit</p>
+            |
+            <p>08 - 03 - 2024</p>
+            </span>
+            </div>
+            <button type="button">Read</button>
+            </div>
+            </a>
+            </div>
+            </section> *@
+        </main>
+    </section>
+    <!-- Footer -->
+    <footer>
+        <div class="widget_container">
+            <div class="widget_brand">
+                <div class="animated_brand">
+                    <div class="word">M</div>
+                    <div class="word">A</div>
+                    <div class="word">G</div>
+                    <div class="word">A</div>
+                    <div class="word">Z</div>
+                    <div class="word">I</div>
+                    <div class="word">N</div>
+                    <div class="word">E</div>
+                    <div class="blank"></div>
+                    <div class="word">o</div>
+                    <div class="word">f</div>
+                    <div class="blank"></div>
+                    <div class="word">U</div>
+                    <div class="word">N</div>
+                    <div class="word">I</div>
+                    <div class="word">V</div>
+                    <div class="word">E</div>
+                    <div class="word">R</div>
+                    <div class="word">S</div>
+                    <div class="word">I</div>
+                    <div class="word">T</div>
+                    <div class="word">Y</div>
+                </div>
+                <div class="line-5"></div>
+            </div>
+        </div>
+        <div class="contact_footer">
+            <div class="address">
+                <i class="fa-solid fa-location-dot"></i>
+                <p>
+                    Cong Hoa Garden Building, No. 20 Cong Hoa, Ward 12, Tan Binh
+                    District, Ho Chi Minh City
+                </p>
+            </div>
+            <div class="email">
+                <i class="fa-solid fa-envelope"></i>
+                <p>phatnhtgcs210259@fpt.edu.vn</p>
+            </div>
+        </div>
+        <small class="block">Copyright &copy; 2024 Enterprise Web Software Development</small>
+    </footer>
+
+    <!-- Go to top -->
+    <a href="#" class="js-gotop"><i class="fa-solid fa-chevron-up"></i></a>
+
+    <!-- Script link -->
+    <!-- Main -->
+    <script src="~/asset/js/main.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <!-- jquery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- boostrap -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const showMoreButton = document.getElementById("show_more_btn");
+            const comments = document.querySelectorAll(".comment");
+            const commentsPerPage = 3;
+            let visibleComments = commentsPerPage;
+
+            // Hide all comments except the first `visibleComments`
+            for (let i = 0; i < comments.length; i++) {
+                if (i >= visibleComments) {
+                    comments[i].style.display = "none";
+                }
+            }
+
+            // Add event listener to show more button
+            showMoreButton.addEventListener("click", function () {
+                visibleComments += commentsPerPage;
+
+                // Show next `commentsPerPage` comments
+                for (let i = 0; i < comments.length; i++) {
+                    if (i < visibleComments) {
+                        comments[i].style.display = "block";
+                    }
+                }
+
+                // Hide "Show More Comments" button if all comments are visible
+                if (visibleComments >= comments.length) {
+                    showMoreButton.style.display = "none";
+                }
+            });
+        });
+    </script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            var likeForms = document.querySelectorAll(".like-form");
+
+            likeForms.forEach(function (likeForm) {
+                var likeButton = likeForm.querySelector(".like-button");
+                var listingId = likeForm.dataset.listingId;
+
+                // Lấy userId từ Razor syntax và nhúng vào mã JavaScript
+                var userId = '@UserManager.GetUserId(User)';
+
+                // Kiểm tra xem người dùng đã 'like' listing này trước đó chưa
+                var isLiked = localStorage.getItem("liked_article_" + listingId + "user" + userId);
+                if (isLiked === "true") {
+                    likeButton.classList.add("liked");
+                    var heartIcon = likeButton.querySelector("i.fa-heart");
+                    heartIcon.style.color = "red";
+                } else {
+                    likeButton.classList.remove("liked"); // Xóa lớp 'liked' nếu người dùng chưa thích
+                }
+
+                likeButton.addEventListener("click", function (event) {
+                    event.preventDefault(); // Ngăn chặn hành vi mặc định của form
+
+                    likeButton.classList.toggle("liked");
+                    var heartIcon = likeButton.querySelector("i.fa-heart");
+                    if (likeButton.classList.contains("liked")) {
+                        heartIcon.style.color = "red";
+                        localStorage.setItem("liked_article_" + listingId + "user" + userId, "true");
+                    } else {
+                        heartIcon.style.color = "";
+                        localStorage.removeItem("liked_article_" + listingId + "user" + userId);
+                    }
+
+                    // Gửi yêu cầu AJAX để cập nhật trạng thái 'like' trong cơ sở dữ liệu
+                    var formData = new FormData();
+                    formData.append("id", listingId);
+                    formData.append("userId", userId); // Thêm userId vào formData
+                    fetch("/Home/Like", {
+                        method: "POST",
+                        body: formData
+                    })
+                        .then(response => response.json())
+                        .then(data => {
+                            var likeCountElement = likeForm.querySelector(".like-count");
+                            likeCountElement.textContent = data.likesCount;
+                        })
+                        .catch(error => {
+                            console.error("Error:", error);
+                        });
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>

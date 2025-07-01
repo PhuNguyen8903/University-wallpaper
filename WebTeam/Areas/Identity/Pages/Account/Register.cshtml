@@ -1,0 +1,385 @@
+﻿@page
+@model RegisterModel;
+@{
+    ViewData["Title"] = "Register";
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="shortcut icon"
+          type="image/png"
+          href="../asset/img/taskbar.jpg" />
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&display=swap"
+          rel="stylesheet" />
+    <!-- Fontawesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+          integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+          crossorigin="anonymous"
+          referrerpolicy="no-referrer" />
+    <!-- Boostrap 5.3.2 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC"
+          crossorigin="anonymous" />
+    <!-- link css -->
+    <link rel="stylesheet" href="~/asset/css/main.css" />
+    <link rel="stylesheet" href="~/asset/css/main1.css" />
+    <link rel="stylesheet" href="~/asset/css/submission.css" />
+    <!-- Responsive -->
+    <link rel="stylesheet" href="~/asset/css/responsive.css" />
+    <title>Magazine of University</title>
+</head>
+<body>
+    <section class="setdeadline">
+        <header>
+            <section class="header_logo container">
+                <div class="left">
+                    <a class="home_icon" asp-controller="Home" asp-action="">
+                        <i class="fa-solid fa-house"></i>
+                    </a>
+                    <div class="container_search">
+                        <div class="icon_search">
+                            <i class="search fa-solid fa-magnifying-glass"></i>
+                        </div>
+                        <form asp-controller="" asp-action="Search">
+                            <div class="input_search">
+
+                                <input type="text" name="Search"
+                                       placeholder="search">
+                                <i class="clear fa fa-times"></i>
+
+                            </div>
+                        </form>
+                    </div>
+                    <a class="search_mobile" href="../search.html">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </a>
+                    <a class="category_mobile" href="../category.html">
+                        <i class="fa-solid fa-icons"></i>
+                    </a>
+                </div>
+                <div class="brand_name">
+                    <a asp-controller="Home" asp-action="">Magazine of University</a>
+                </div>
+                <div class="right">
+                    <span class="ms-2 fs-6 fw-bold text-uppercase text-center">@User.Identity?.Name</span>
+                </div>
+            </section>
+        </header>
+
+        <section class="main_content">
+            <div class="left_category">
+                <ul>
+                    <li>
+                        <a asp-controller="Admin" asp-action="">Dashboard</a>
+                    </li>
+                    <li>
+                        <a asp-controller="Admin" asp-action="AcademicYears">Academic Year</a>
+                    </li>
+                    <li>
+                        <a asp-controller="Admin" asp-action="Semesters">Semester</a>
+                    </li>
+                    <li>
+                        <a asp-controller="Admin" asp-action="Faculties">Faculty</a>
+                    </li>
+                    <li class="active_link">
+                        <a asp-controller="Admin" asp-action="Users">Accounts</a>
+                    </li>
+                    <li>
+                        <a asp-controller="Admin" asp-action="Categories">Categories</a>
+                    </li>
+                    <li>
+                        <a asp-controller="Admin" asp-action="Profile">Profile</a>
+                    </li>
+                    <li class="log_out">
+                        <form asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })" method="post">
+                            <button type="submit" class="btn btn-outline-success btn-lg me-3 ms-3 log_out">
+                                <i class="fa-solid fa-right-from-bracket"></i>
+                            </button>
+                        </form>
+                    </li>
+                </ul>
+            </div>
+            <div class="right_category">
+                <div class="top_page">
+                    <a class="sidebar_mobile" href="#" onclick="showSidebar()">
+                        <i class="fa-solid fa-bars"></i>
+                    </a>
+                    <div class="menu_sidebar">
+                        <a class="hideSidebar" href="#" onclick="hideSidebar()">
+                            <i class="fa-solid fa-xmark"></i>
+                        </a>
+                        <ul>
+                            <li>
+                                <a asp-controller="Admin" asp-action="">Dashboard</a>
+                            </li>
+                            <li>
+                                <a asp-controller="Admin" asp-action="AcademicYears">Academic Year</a>
+                            </li>
+                            <li>
+                                <a asp-controller="Admin" asp-action="Semesters">Semester</a>
+                            </li>
+                            <li>
+                                <a asp-controller="Admin" asp-action="Faculties">Faculty</a>
+                            </li>
+                            <li class="active_link">
+                                <a asp-controller="Admin" asp-action="Users">Accounts</a>
+                            </li>
+                            <li>
+                                <a asp-controller="Admin" asp-action="Categories">Categories</a>
+                            </li>
+                            <li>
+                                <a asp-controller="Admin" asp-action="Profile">Profile</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <nav class="subnavigate">
+                    <ul>
+                        <li>
+                            <a asp-controller="Admin"  asp-action="Users">Manage User</a>
+                        </li>
+                        <li class="active">
+                            <a asp-area="Identity" asp-page="/Account/Register">Create New</a>
+                        </li>
+                    </ul>
+                </nav>
+
+                <div id="maketing_coodinator">
+                    <div class="main_information">
+                        <h3>Create New Account</h3>
+                        <form id="registerForm" asp-route-returnUrl="@Model.ReturnUrl" method="post">
+                            <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+                            <div class="author_article ps-4">
+                                <p class="d-block p-2 fs-5 text fw-bold">
+                                    Fullname:<br>
+                                    <div class="author_name bg-white p-3 mb-2 rounded">
+                                        <input asp-for="Input.Name" type="text"
+                                               aria-required="true"
+                                               class="form-control border border-white"
+                                               placeholder="Fullname"
+                                               aria-describedby="addon-wrapping">
+                                        <span asp-validation-for="Input.Name" class="text-danger"></span>
+                                    </div>
+                                </p>
+                            </div>
+                            <div class="author_article ps-4">
+                                <p class="d-block p-2 fs-5 text fw-bold">
+                                    Email:<br>
+                                    <div class="author_name bg-white p-3 mb-2 rounded">
+                                        <input asp-for="Input.Email" type="email"
+                                               aria-required="true"
+                                               class="form-control border border-white"
+                                               placeholder="Email"
+                                               aria-describedby="addon-wrapping">
+                                    </div>
+                                    <span asp-validation-for="Input.Email" class="text-danger"></span>
+
+                                </p>
+                            </div>
+
+                            <div class="status_publish ps-4">
+                                <p class="d-block p-2 fs-5 text fw-bold">
+                                    Role: <br>
+                                    <div class="form-check">
+                                        <input type="radio" class="form-check-input" id="studentCheckbox" name="Input.Roles" value="Student">
+                                        <label class="form-check-label" for="studentCheckbox">Student</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input type="radio" class="form-check-input" id="marketingCoordinatorCheckbox" name="Input.Roles" value="Marketing_Coordinator">
+                                        <label class="form-check-label" for="marketingCoordinatorCheckbox">Marketing Coordinator</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input type="radio" class="form-check-input" id="marketingManagerCheckbox" name="Input.Roles" value="Marketing_manager">
+                                        <label class="form-check-label" for="marketingManagerCheckbox">Marketing Manager</label>
+                                    </div>
+                                </p>
+                            </div>
+                            <div class="status_publish ps-4">
+                                <p class="d-block p-2 fs-5 text fw-bold">
+                                    Faculty Name: <br>
+                                    <div class="status bg-white p-3 mb-2 rounded">
+                                        <select asp-for="Input.SelectedFaculties" id="facultySelect" class="form-control" asp-items="ViewBag.FacultyId"></select>
+                                    </div>
+                                    <span asp-validation-for="Input.SelectedFaculties" class="text-danger"></span>
+                                </p>
+                            </div>
+                            <div class="btn_group ps-4 mt-5">
+                                <button type="submit" class="btn btn-outline-success btn-lg me-3">
+                                    <i class="fa-regular fa-floppy-disk"></i> Save
+                                </button>
+                                <a asp-controller="Admin" asp-action="Users"
+                                   type="button"
+                                   class="btn btn-outline-secondary btn-lg">
+                                    <i class="fa-solid fa-arrow-left"></i> Back to Created
+                                </a>
+                            </div>
+                        </form>
+                        
+                    </div>
+                </div>
+        </section>
+
+        <script src="~/asset/js/main.js"></script>
+    </section>
+    <!-- Footer -->
+    <footer>
+        <div class="widget_container">
+            <div class="widget_brand">
+                <div class="animated_brand">
+                    <div class="word">M</div>
+                    <div class="word">A</div>
+                    <div class="word">G</div>
+                    <div class="word">A</div>
+                    <div class="word">Z</div>
+                    <div class="word">I</div>
+                    <div class="word">N</div>
+                    <div class="word">E</div>
+                    <div class="blank"></div>
+                    <div class="word">o</div>
+                    <div class="word">f</div>
+                    <div class="blank"></div>
+                    <div class="word">U</div>
+                    <div class="word">N</div>
+                    <div class="word">I</div>
+                    <div class="word">V</div>
+                    <div class="word">E</div>
+                    <div class="word">R</div>
+                    <div class="word">S</div>
+                    <div class="word">I</div>
+                    <div class="word">T</div>
+                    <div class="word">Y</div>
+                </div>
+                <!-- <p>Facilis ipsum reprehenderit nemo molestias. Aut cum mollitia reprehenderit. Eos cumque dicta adipisci architecto culpa amet.</p> -->
+            </div>
+        </div>
+        <div class="line-5"></div>
+        <div class="contact_footer">
+            <div class="address">
+                <i class="fa-solid fa-location-dot"></i>
+                <p>
+                    Cong Hoa Garden Building, No. 20 Cong Hoa, Ward 12, Tan Binh
+                    District, Ho Chi Minh City
+                </p>
+            </div>
+            <div class="email">
+                <i class="fa-solid fa-envelope"></i>
+                <p>phatnhtgcs210259@fpt.edu.vn</p>
+            </div>
+        </div>
+        <small class="block">Copyright &copy; 2024 Enterprise Web Software Development</small>
+    </footer>
+    <!-- Go to top -->
+    <a href="#" class="js-gotop"><i class="fa-solid fa-chevron-up"></i></a>
+
+    <!-- Script link -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+            crossorigin="anonymous"></script>
+    <!-- Main -->
+    <script src="~/asset/js/main.js"></script>
+    <script src="~/asset/js/more.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const filterMobileBtn = document.querySelector(".sidebar_mobile");
+            const hideFilterBtn = document.querySelector(".hideSidebar");
+            const menuSidebar = document.querySelector(".menu_sidebar");
+
+            if (filterMobileBtn && hideFilterBtn && menuSidebar) {
+                filterMobileBtn.addEventListener("click", function (event) {
+                    event.preventDefault();
+                    showSidebar();
+                });
+
+                hideFilterBtn.addEventListener("click", function (event) {
+                    event.preventDefault();
+                    hideSidebar();
+                });
+            }
+
+            // Ẩn menu_sidebar khi trang được tải
+            if (menuSidebar) {
+                menuSidebar.style.display = "none";
+            }
+        });
+
+        function showSidebar() {
+            const menuSidebar = document.querySelector(".menu_sidebar");
+            if (menuSidebar) {
+                menuSidebar.style.display = "block";
+                const hideFilterBtn = document.querySelector(".hideSidebar");
+                if (hideFilterBtn) {
+                    hideFilterBtn.classList.add("show");
+                }
+            }
+        }
+
+        function hideSidebar() {
+            const menuSidebar = document.querySelector(".menu_sidebar");
+            if (menuSidebar) {
+                menuSidebar.style.display = "none";
+            }
+        }
+
+        function myFunction() {
+            var x = document.getElementById("myInput");
+            if (x.type === "password") {
+                x.type = "text";
+            } else {
+                x.type = "password";
+            }
+        }
+    </script>
+ <script>
+    // Hàm JavaScript để tạo mật khẩu ngẫu nhiên và cập nhật giá trị của input hidden khi trang được tải
+    document.addEventListener("DOMContentLoaded", function() {
+        generateRandomPassword();
+    });
+
+    // Hàm JavaScript để tạo mật khẩu ngẫu nhiên và cập nhật giá trị của input hidden
+    function generateRandomPassword() {
+        var length = 10; // Độ dài mật khẩu, bạn có thể thay đổi nếu cần
+        var charset = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890!#$%^&*()_-+=<>?";
+        var password = "";
+        for (var i = 0; i < length; i++) {
+            password += charset.charAt(Math.floor(Math.random() * charset.length));
+        }
+        // Cập nhật giá trị của input hidden
+        document.getElementById("randomPassword").value = password;
+        // Cập nhật giá trị của input text để hiển thị mật khẩu
+        document.getElementById("myInput").value = password;
+    }
+</script>
+
+
+        <script>
+            document.addEventListener("DOMContentLoaded", function () {
+                // Lắng nghe sự kiện khi người dùng chọn vai trò
+                document.querySelectorAll('input[type=radio][name="Input.Roles"]').forEach(function (radio) {
+                    radio.addEventListener('change', function () {
+                        // Nếu vai trò là Marketing Manager
+                        if (this.value === "Marketing_manager") {
+                            // Làm cho trường select trở thành mờ và không tương tác được
+                            document.getElementById("facultySelect").disabled = true;
+                        } else {
+                            // Ngược lại, loại bỏ thuộc tính disabled
+                            document.getElementById("facultySelect").disabled = false;
+                        }
+                    });
+                });
+            });
+    </script>
+
+
+
+
+</body>
+</html>

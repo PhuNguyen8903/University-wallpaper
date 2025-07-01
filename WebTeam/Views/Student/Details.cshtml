@@ -1,0 +1,332 @@
+﻿@using WebTeam.Data;
+@using Microsoft.AspNetCore.Identity
+@using X.PagedList.Mvc.Core
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+@model X.PagedList.IPagedList<WebTeam.Data.Article>
+
+
+@{
+    ViewData["Title"] = "Student Index";
+    Layout = null;
+    var loggedInUserId = UserManager.GetUserId(User);
+    var loggedInUser = await UserManager.FindByIdAsync(loggedInUserId);
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" type="image/png" href="~/asset/img/taskbar.jpg">
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <!-- Fontawesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- Boostrap 5.3.2 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="~/asset/css/main.css">
+    <link rel="stylesheet" href="~/asset/css/submission.css">
+    <link rel="stylesheet" href="~/asset/css/main1.css">
+
+
+    <!-- Responsive -->
+    <link rel="stylesheet" href="~/asset/css/responsive.css">
+    <title>Magazine of University</title>
+</head>
+<script>
+    // Hàm ẩn thông báo sau 2 giây
+    function hideAlert() {
+        setTimeout(function () {
+            $("#successAlert").fadeOut("slow", function () {
+                $(this).remove();
+            });
+        }, 2000);
+    }
+
+    // Gọi hàm ẩn thông báo khi tài liệu đã sẵn sàng
+    $(document).ready(function () {
+        hideAlert();
+    });
+</script>
+<body>
+    <section class="article_submission">
+        <header>
+            <section class="header_logo container">
+                <div class="left">
+                    <a class="home_icon" asp-controller="" asp-action="Index">
+                        <i class="fa-solid fa-house"></i>
+                    </a>
+                    <div class="container_search">
+                        <div class="icon_search">
+                            <i class="search fa-solid fa-magnifying-glass"></i>
+                        </div>
+                        <form asp-controller="" asp-action="Search">
+                            <div class="input_search">
+
+                                <input type="text" name="Search"
+                                       placeholder="search">
+                                <i class="clear fa fa-times"></i>
+
+                            </div>
+                        </form>
+                    </div>
+                    <a class="search_mobile" href="search.html">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </a>
+                    <a class="category_mobile" href="category.html">
+                        <i class="fa-solid fa-icons"></i>
+                    </a>
+                </div>
+                <div class="brand_name">
+                    <a asp-controller="" asp-action="Index">Magazine of University</a>
+                </div>
+                <div class="right">
+                    <div class="dropdown">
+                        <a class="btn dropdown_icon dropdown-toggle"
+                           href="#"
+                           role="button"
+                           id="dropdownMenuLink"
+                           data-bs-toggle="dropdown"
+                           aria-expanded="false">
+                            <i class="fa-solid fa-user"></i>
+                            <span class="ms-2 fs-6 fw-bold text-uppercase text-center">@User.Identity?.Name</span>
+                        </a>
+
+                        <ul class="dropdown-menu" aria-labelledby="dropdownMenuLink">
+                            <li><a class="dropdown-item" asp-area="Identity" asp-page="/Account/Manage/Index">Profile</a></li>
+                            <li>
+                                <form class="dropdown-test dropdown-item" style="
+                                        display: flex;
+                                        font-size: 18px;
+                                        font-weight: 600;
+                                        height: 100%;
+                                        align-items: center;"
+                                      asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })">
+                                    <button type="submit" style="background: none">Logout</button>
+                                </form>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </header>
+
+        <main class="container">
+            <div class="top_page">
+                <p>HOME</p> <span></span>
+                <p>@ViewBag.Semester.Faculty.FacultyName</p> <span></span>
+                <p title="INFORMATION TECHNOLOGY">@ViewBag.Semester.SemesterName</p>
+                <div class="text-center">
+                    @if (TempData["UpdateMes2"] != null)
+                    {
+                        <div id="successAlert" class="alert alert-success" role="alert">
+                            @TempData["UpdateMes2"]
+                        </div>
+                    }
+                </div>
+            </div>
+            <section class="announcements">
+                <h3 class="title_announce">
+                    ANNOUNCEMENTS
+                </h3>
+                <div class="content_announcements">
+                    <p class="deadline">
+                        @ViewBag.Semester.Notification
+                    </p>
+                </div>
+            </section>
+            <section class="submission container">
+                <div class="first_submission">
+                    <h3 class="title_submission">
+                        FIRST SUBMISSION
+                        <div class="line"></div>
+                    </h3>
+                    <div class="date_submission">
+                        <i class="fa-solid fa-file"></i>
+                        <span>Due to @ViewBag.Semester.Dl1</span>
+                    </div>
+                    <div class="link_add_submission">
+                        @if ((bool)ViewData["IsPastDl1"])
+                        {
+                            <p>Deadline 1 has exceeded the day limit.</p>
+                        }
+                        else
+                        {
+                            <a asp-action="Create" asp-route-semesterId="@ViewBag.Semester.SemesterID">
+                                <i class="fa-solid fa-circle-plus"></i>
+                                <span>Add Submissions</span>
+                            </a>
+                        }
+
+                    </div>
+
+                </div>
+                <div class="re_submission">
+                    <h3 class="title_submission">
+                        RESUBMISSION
+                        <div class="line"></div>
+                    </h3>
+                    <div class="date_submission">
+                        <i class="fa-solid fa-file"></i>
+                        <span>Due to @ViewBag.Semester.DL2</span>
+                    </div>
+                    <div class="link_add_submission">
+                        @if ((bool)ViewData["IsPastDl2"])
+                        {
+                            <p>Deadline 2 has exceeded the day limit.</p>
+                        }
+                        else
+                        {
+                            <a asp-action="Create" asp-route-semesterId="@ViewBag.Semester.SemesterID">
+                                <i class="fa-solid fa-circle-plus"></i>
+                                <span>Add Submissions</span>
+                            </a>
+                        }
+
+                    </div>
+                </div>
+            </section>
+            <section class="recently_submitted container">
+                <h3 class="tittle_submitted">
+                    RECENTLY SUBMITTED ARTICLES
+                </h3>
+                <div class="submitted_article">
+                    @foreach (var article in Model)
+                    {
+                        // Kiểm tra xem bài viết thuộc về người dùng đang đăng nhập và trong kỳ học đang chọn
+                        if (article.AuthorID == loggedInUserId && article.SemesterId == ViewBag.Semester.SemesterID)
+                        {
+                            <a href="#">
+                                <div class="item_submitted">
+                                    <div class="info_submitted">
+                                        <p class="title_item">
+                                            Submission's name: @Html.DisplayFor(modelitem => article.Title)
+                                        </p>
+                                        <div class="info_status">
+                                            @if (article.Faculty != null)
+                                            {
+                                                <p><strong>@Html.DisplayFor(modelitem => article.Faculty.FacultyName)</strong> - <strong>@Html.DisplayFor(modelitem => article.Category.CategoryName)</strong> - <strong>@Html.DisplayFor(modelitem => article.Author.Name)</strong></p>
+                                            }
+                                            else
+                                            {
+                                                <p>Faculty information not available</p>
+                                            }
+
+                                            @if (article.boolIs == true && article.Isbool == false)
+                                            {
+                                                <span style="color: red">Reject</span>
+                                                
+                                            }
+                                            else if (article.Isbool == true && article.boolIs == false)
+                                            {
+                                                <span style="color: blue">Approved</span>
+                                            }
+                                            else 
+                                            {
+                                                <span>Pending</span>
+
+                                            }
+
+                                        </div>
+                                    </div>
+                                    <div class="btn_submitted">
+                                        @if (article.Isbool == true ) // Chỉ hiển thị các chức năng nếu bài viết không ở trạng thái "Clear"
+                                        {
+           
+                                            <a class="download_btn" href="@Url.Action("Download", "Student", new { id = article.ArticleId })">
+                                                <i class="fa-solid fa-download"></i>
+                                            </a>
+                                        }
+                                        else if( article.boolIs == true){
+                                            <a class="download_btn" href="@Url.Action("Download", "Student", new { id = article.ArticleId })">
+                                                <i class="fa-solid fa-download"></i>
+                                            </a>
+                                        }
+                                        else
+                                        {                                        
+                                            @if (article.IsCheckMes == true)
+                                            {
+                                                <a asp-action="Edit" asp-route-id="@article.ArticleId" class="btn_comment">
+                                                    <i class="fa-solid fa-comment"></i>
+                                                    <span class="comment-count"></span>
+                                                </a>
+                                            }
+                                            else
+                                            {
+                                                <a asp-action="Edit" asp-route-id="@article.ArticleId" class="btn_edit">
+                                                    <i class="fa-solid fa-comment"></i>
+                                                </a>
+                                            }
+                                        }
+                                    </div>
+                                </div>
+                            </a>
+                        }
+                    }
+                </div>
+                <div class="pagination">
+                    @Html.PagedListPager(Model, page => Url.Action("Details", new { id = ViewBag.Semester.SemesterID, page }), new PagedListRenderOptions { LiElementClasses = new[] { "page-item" }, PageClasses = new[] { "page-link" } })
+                </div>
+            </section>
+        </main>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="widget_container">
+            <div class="widget_brand">
+                <div class="animated_brand">
+                    <div class="word">M</div>
+                    <div class="word">A</div>
+                    <div class="word">G</div>
+                    <div class="word">A</div>
+                    <div class="word">Z</div>
+                    <div class="word">I</div>
+                    <div class="word">N</div>
+                    <div class="word">E</div>
+                    <div class="blank"></div>
+                    <div class="word">o</div>
+                    <div class="word">f</div>
+                    <div class="blank"></div>
+                    <div class="word">U</div>
+                    <div class="word">N</div>
+                    <div class="word">I</div>
+                    <div class="word">V</div>
+                    <div class="word">E</div>
+                    <div class="word">R</div>
+                    <div class="word">S</div>
+                    <div class="word">I</div>
+                    <div class="word">T</div>
+                    <div class="word">Y</div>
+                </div>
+                <div class="line-5"></div>
+            </div>
+        </div>
+        <div class="contact_footer">
+            <div class="address">
+                <i class="fa-solid fa-location-dot"></i>
+                <p>
+                    Cong Hoa Garden Building, No. 20 Cong Hoa, Ward 12, Tan Binh
+                    District, Ho Chi Minh City
+                </p>
+            </div>
+            <div class="email">
+                <i class="fa-solid fa-envelope"></i>
+                <p>phatnhtgcs210259@fpt.edu.vn</p>
+            </div>
+        </div>
+        <small class="block">Copyright &copy; 2024 Enterprise Web Software Development</small>
+    </footer>
+    <!-- Go to top -->
+    <a href="#" class="js-gotop"><i class="fa-solid fa-chevron-up"></i></a>
+
+    <!-- Script link -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Main -->
+    <script src="~/asset/js/main.js"></script>
+    <script src="~/asset/js/more.js"></script>
+</body>
+</html>
